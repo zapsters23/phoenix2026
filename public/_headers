@@ -1,0 +1,21 @@
+# Response headers for Netlify and Cloudflare Pages. vercel.json holds the same list for Vercel: change both.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+
+# File names here contain a hash, so they never change
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Photos and logos: a week. Not /colleges/*, because /colleges/chennai is a page.
+/images/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/photos/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/colleges/tamil-nadu/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/colleges/karnataka/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000

@@ -1,0 +1,48 @@
+/* Phoenix design tokens, version 3.
+   Black and white. The golden logo, the photos and the WhatsApp button bring the only colour.
+   Add no other colours, no tints of these, no gradients of colour, no shadows and no glow. */
+:root {
+  /* Paper */
+  --page: #faf9f7;
+  --surface: #ffffff;
+  --surface-sunk: #f0ede8;
+  --line: #e2ddd6;
+  --line-strong: #857b73;
+
+  /* Ink */
+  --ink: #17110f;
+  --ink-muted: #514843;
+
+  /* Black: main action, links, current item */
+  --primary: #17110f;
+  --primary-hover: #3a322e;
+
+  /* Deep black: footer and closing band */
+  --deep: #0f0c0b;
+  --deep-raised: #383230;
+  --on-deep: #ffffff;
+  --on-deep-muted: #d2ccc8;
+
+  /* Fixed meaning */
+  --whatsapp: #25d366;
+  --whatsapp-hover: #1fbd5a;
+  --danger: #b3261e;
+
+  /* Shape */
+  --radius-md: 10px;
+  --radius-lg: 18px;
+
+  /* Space that grows with the display */
+  --gutter: clamp(16px, 4.2vw, 104px);
+  --section: clamp(60px, 6.6vw, 124px);
+  --gap: clamp(16px, 1.6vw, 32px);
+
+  /* Motion */
+  --ease: cubic-bezier(0.65, 0, 0.2, 1);
+  --slow: 0.8s;
+  --quick: 0.18s;
+
+  /* Type */
+  --font-body: 'Schibsted Grotesk Variable', 'Schibsted Grotesk', system-ui, sans-serif;
+  --font-heading: var(--font-body);
+}

@@ -1,0 +1,92 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+@import "./styles/components.css" layer(components);
+@import "./styles/motion.css";
+
+/* Expose the tokens as Tailwind utilities: bg-page, text-ink, border-line, ... */
+@theme inline {
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-sunk: var(--surface-sunk);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-deep: var(--deep);
+  --color-deep-raised: var(--deep-raised);
+  --color-on-deep: var(--on-deep);
+  --color-on-deep-muted: var(--on-deep-muted);
+  --color-danger: var(--danger);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+    background: var(--page);
+  }
+
+  /* Lock the page to the top edge: no rubber-band gap above the header */
+  html,
+  body {
+    overscroll-behavior-y: none;
+  }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--ink);
+    background: var(--page);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Marquee infinite loops */
+@keyframes marquee-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes marquee-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+.animate-marquee-left,
+.animate-marquee-right,
+.animate-marquee-left-slow {
+  display: flex;
+  width: max-content;
+}
+.animate-marquee-left { animation: marquee-left 98s linear infinite; }
+.animate-marquee-right { animation: marquee-right 110s linear infinite; }
+.animate-marquee-left-slow { animation: marquee-left 60s linear infinite; }
+.marquee-wrapper:hover [class*='animate-marquee'],
+.marquee-wrapper:focus-within [class*='animate-marquee'] {
+  animation-play-state: paused;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-fade-in { animation: fade-in 0.2s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  [class*='animate-'] { animation: none; }
+}
+
+/* Set by public/restore-list.js while a filtered or longer college list is put in place */
+[data-restoring] .directory > section:not(.banner),
+[data-restoring] footer { visibility: hidden; }
+/* Tall enough for the browser to return to a place far down the longer list */
+[data-restoring] { min-height: var(--restore-height, 0); overflow-anchor: none; }

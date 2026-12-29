@@ -1,0 +1,67 @@
+{
+  "chennai": {
+    "src": "/photos/cities/chennai.jpg",
+    "w": 2400,
+    "h": 1350,
+    "webp": [1080, 1600, 2400],
+    "tall": true,
+    "focus": "70% 35%",
+    "alt": "Red clock tower of Chennai Central railway station in evening light",
+    "credit": "Sameer2905",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chennai_Central_(Front_Entrance_-_Evening_2024).jpg"
+  },
+  "coimbatore": {
+    "src": "/photos/cities/coimbatore.jpg",
+    "w": 2400,
+    "h": 1600,
+    "webp": [1080, 1600, 2400],
+    "tall": true,
+    "focus": "48% 60%",
+    "alt": "Adiyogi Shiva statue at dusk near Coimbatore, with clouds over the hills",
+    "credit": "Palak Pitroda",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "sourceUrl": "https://unsplash.com/photos/adiyogi-statue-in-coimbatore-india-_Dj1NiEdWUc"
+  },
+  "trichy": {
+    "src": "/photos/cities/trichy.jpg",
+    "w": 2000,
+    "h": 1332,
+    "webp": [1080, 1600, 2000],
+    "tall": true,
+    "focus": "54% 12%",
+    "alt": "Our Lady of Lourdes Church rising above the trees in Tiruchirappalli (Trichy)",
+    "credit": "IM3847",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Our_Lourdes_church_in_Tiruchirapalli_2.jpg"
+  },
+  "madurai": {
+    "src": "/photos/cities/madurai.jpg",
+    "w": 2232,
+    "h": 1473,
+    "webp": [1080, 1600, 2232],
+    "tall": true,
+    "focus": "50% 45%",
+    "alt": "Golden light in the hall of Thirumalai Nayakkar Palace, Madurai",
+    "credit": "MADHURANTHAKAN JAGADEESAN",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:S-TN-23_Durbar_Hall-Thirumalai_Naicker_Palace.jpg"
+  },
+  "bangalore": {
+    "src": "/photos/cities/bangalore.jpg",
+    "w": 2048,
+    "h": 1276,
+    "webp": [1080, 1600, 2048],
+    "tall": true,
+    "focus": "49% 40%",
+    "alt": "Vidhana Soudha in Bangalore under a dramatic cloudy sky",
+    "credit": "Bikashrd",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vidhana_Souda_,_Bangalore.jpg"
+  }
+}

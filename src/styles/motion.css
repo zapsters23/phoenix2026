@@ -1,0 +1,53 @@
+/* Motion. Two jobs only: carry you from page to page, and bring sections in as you scroll.
+   Everything is complete and readable without it. */
+
+/* Page to page: the old page drops back, the new one is drawn up over it. The header holds still. */
+.site-header { view-transition-name: site-header; }
+.college-banner .banner-photo { view-transition-name: college-photo; }
+::view-transition-group(site-header) { z-index: 10; }
+::view-transition-group(college-photo) { z-index: 5; animation-duration: 0.6s; animation-timing-function: var(--ease); }
+::view-transition-old(college-photo), ::view-transition-new(college-photo) { width: 100%; height: 100%; object-fit: cover; }
+::view-transition-old(root) { animation: page-out 0.45s var(--ease) both; }
+::view-transition-new(root) { animation: page-in 0.45s var(--ease) both; }
+@keyframes page-out { to { transform: translateY(-3vh); filter: brightness(0.7); } }
+@keyframes page-in { from { clip-path: inset(100vh 0 0 0 round 36px 36px 0 0); transform: translateY(14vh); } to { clip-path: inset(0); } }
+
+/* Section to section: each new ground slides over the one before */
+.slide-over {
+  position: relative;
+  z-index: 10;
+  border-radius: clamp(24px, 3vw, 56px) clamp(24px, 3vw, 56px) 0 0;
+  background: var(--page);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .title-section, .rise {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 130%;
+    }
+    .college-grid > *, .rise-items > * {
+      animation: rise-card linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+    .open-photo {
+      animation: open-photo linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    .open-photo > .photo, .banner-photo > .photo {
+      animation: drift linear both;
+      animation-timeline: view();
+    }
+  }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(20px); } }
+@keyframes rise-card { from { opacity: 0; transform: translateY(24px); } }
+@keyframes open-photo { from { opacity: 0; } }
+@keyframes drift { from { transform: scale(1.08) translateY(-2%); } to { transform: scale(1.02) translateY(1%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

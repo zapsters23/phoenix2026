@@ -1,0 +1,359 @@
+/* Phoenix components. Flat by rule: borders and space separate things, never shadows or glow.
+   No eyebrows, no pills, no tags: a fact is written as text. */
+
+/* Content runs edge to edge with a gutter that grows with the display */
+.container-page {
+  width: 100%;
+  max-width: 1920px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Type */
+.title-hero, .title-page, .title-section, .title-card {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.title-hero { font-size: clamp(38px, min(6.4vw, 11.5vh), 136px); line-height: 1; }
+.title-page { font-size: clamp(32px, 3.7vw, 68px); line-height: 1.08; }
+.title-section { font-size: clamp(27px, 2.7vw, 50px); line-height: 1.12; }
+.title-card { font-size: clamp(20px, 1.45vw, 28px); line-height: 1.24; letter-spacing: -0.01em; }
+.title-hero em, .title-page em, .title-section em { font-style: normal; }
+.lead { font-size: clamp(16px, 1.3vw, 18px); line-height: 1.6; color: var(--ink-muted); }
+/* Links are the same black as the text, so the underline is what marks them */
+.link { color: var(--primary); font-weight: 500; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
+.link:hover { text-decoration-color: currentColor; }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 14px 28px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.btn:disabled { opacity: 0.6; cursor: default; }
+.btn-sm { min-height: 46px; padding: 8px 14px; font-size: 15px; }
+/* black: booking or requesting counselling, and only that */
+.btn-primary { background: var(--primary); color: var(--surface); }
+.btn-primary:hover { background: var(--primary-hover); }
+/* On dark grounds the main action is white, so it stays the brightest thing there */
+.on-dark .btn-primary:not(.card *) { background: var(--surface); color: var(--ink); }
+.on-dark .btn-primary:not(.card *):hover { background: var(--surface-sunk); }
+.btn-strong { background: var(--ink); color: var(--surface); }
+.btn-strong:hover { background: var(--primary-hover); }
+.btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--ink); }
+.btn-secondary:hover { background: var(--surface-sunk); }
+.on-dark .btn-secondary:not(.card *) { background: transparent; color: var(--on-deep); border-color: var(--on-deep); }
+.on-dark .btn-secondary:not(.card *):hover { background: var(--surface); color: var(--ink); }
+.btn-whatsapp { background: var(--whatsapp); color: var(--ink); }
+.btn-whatsapp:hover { background: var(--whatsapp-hover); }
+
+/* Reassurance line that sits directly under a main action */
+.cta-note { font-size: 15px; line-height: 1.5; color: var(--ink-muted); }
+.on-dark .cta-note:not(.card *) { color: var(--on-deep-muted); }
+
+/* Contact figure: the phone number, a step above the card heading and never small print */
+.contact-figure {
+  white-space: nowrap;
+  font-family: var(--font-heading);
+  font-size: clamp(34px, 4.4vw, 84px);
+  font-weight: 600;
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.01em;
+  word-spacing: 0.1em;
+  line-height: 1.05;
+}
+
+/* In a card it sizes to the card, so the number stays on one line */
+.card:has(> .contact-figure) { container-type: inline-size; }
+.card > .contact-figure { font-size: clamp(26px, 9cqi, 34px); }
+
+/* Floating WhatsApp enquiry: a chat bubble with a tail. The one loud control on the site. */
+.whatsapp-float {
+  position: fixed;
+  right: 16px;
+  bottom: 26px;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 20px 8px 8px;
+  border: 3px solid var(--surface);
+  border-radius: 20px 20px 0 20px;
+  background: var(--whatsapp);
+  color: var(--ink);
+  white-space: nowrap;
+  transition: background-color 0.15s;
+}
+.whatsapp-float:hover { background: var(--whatsapp-hover); }
+/* Tail: a white triangle with a smaller green one on top, so the outline follows it */
+.whatsapp-float::before,
+.whatsapp-float::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  right: -3px;
+  width: 26px;
+  height: 18px;
+  background: var(--surface);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+.whatsapp-float::after {
+  top: calc(100% - 1px);
+  right: 0;
+  width: 18px;
+  height: 13px;
+  background: inherit;
+}
+.whatsapp-float-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: 13px;
+  background: var(--ink);
+  color: var(--surface);
+}
+.whatsapp-float-icon svg { width: 28px; height: 28px; animation: whatsapp-nudge 7s ease-in-out 2s infinite; }
+.whatsapp-float-title { display: block; font-size: 17px; font-weight: 700; line-height: 1.2; }
+.whatsapp-float-note { display: block; margin-top: 2px; font-size: 13px; font-weight: 500; line-height: 1.3; }
+@media (min-width: 640px) {
+  .whatsapp-float { right: 28px; bottom: 34px; gap: 14px; padding: 10px 26px 10px 10px; }
+  .whatsapp-float-icon { width: 58px; height: 58px; }
+  .whatsapp-float-icon svg { width: 34px; height: 34px; }
+  .whatsapp-float-title { font-size: 20px; }
+  .whatsapp-float-note { font-size: 14px; }
+}
+@keyframes whatsapp-nudge {
+  0%, 88%, 100% { transform: rotate(0); }
+  91%, 97% { transform: rotate(-12deg); }
+  94% { transform: rotate(12deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-float-icon svg { animation: none; }
+}
+
+@media (max-width: 639px) { .whatsapp-float { gap: 10px; padding-right: 16px; } .whatsapp-float-note { display: none; } .whatsapp-float-title { font-size: 16px; } }
+/* Narrow phones: leaves the city arrows clear */
+@media (max-width: 379px) { .whatsapp-float { gap: 8px; padding-right: 12px; } .whatsapp-float-title { font-size: 15px; } }
+/* Phones, college lists: only the icon, so it does not cover the buttons on the cards */
+@media (max-width: 639px) {
+  body:has(.directory) .whatsapp-float { padding: 8px; }
+  body:has(.directory) .whatsapp-float-title { display: none; }
+}
+.whatsapp-float.is-aside { visibility: hidden; }
+/* Pages that open on a form or filters: hold the bubble back until the app knows if it is in the way, 4 seconds at most */
+[data-page='/contact'] .whatsapp-float.is-waiting,
+[data-page]:has(#enquiry:target) .whatsapp-float.is-waiting { animation: whatsapp-wait 4s step-end; }
+@media (max-width: 767px), (max-height: 800px) { [data-page^='/colleges'] .whatsapp-float.is-waiting { animation: whatsapp-wait 4s step-end; } }
+@media (min-width: 400px), (min-height: 860px) { [data-page='404'] .whatsapp-float.is-waiting { animation: whatsapp-wait 4s step-end; } }
+@media (min-width: 1024px) { [data-page^='/college/'] .whatsapp-float.is-waiting { animation: whatsapp-wait 4s step-end; } }
+@keyframes whatsapp-wait { from { visibility: hidden; } }
+
+/* WhatsApp community: the same green as the chat button, used as a full block so nobody misses it */
+.community-bar {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding-inline: 14px;
+  background: var(--whatsapp);
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.community-bar:hover { background: var(--whatsapp-hover); }
+@media (min-width: 1024px) { .community-bar { flex: none; padding-inline: 22px; } }
+@media (max-width: 359px) { .community-bar { gap: 8px; font-size: 16px; } }
+
+.community-band {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  background: var(--whatsapp);
+  color: var(--ink);
+}
+.community-band-icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: var(--ink); color: var(--surface); }
+.community-band-icon svg { width: 30px; height: 30px; }
+.community-band-text p { margin-top: 4px; font-size: 16px; font-weight: 500; line-height: 1.45; }
+.community-band-action { grid-column: 1 / -1; }
+@media (min-width: 768px) {
+  .community-band { grid-template-columns: 52px minmax(0, 1fr) auto; gap: 20px; padding: 22px 26px; }
+  .community-band-action { grid-column: auto; }
+}
+
+/* Cards */
+.card {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+.card-link { transition: border-color 0.15s; }
+.card-link:hover { border-color: var(--ink); }
+
+/* Tabs: plain words with an underline under the current one */
+.tab {
+  min-height: 48px;
+  padding: 10px 2px;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--ink-muted);
+  font-size: 18px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.tab:hover { color: var(--ink); }
+.tab[aria-pressed='true'], .tab[aria-current='page'] { color: var(--ink); border-color: var(--primary); }
+
+/* One row of tabs. On a phone it slides sideways, and a tab cut off at the edge shows there is more */
+.tab-row { display: flex; flex-wrap: wrap; gap: 4px 32px; }
+@media (max-width: 639px) {
+  .tab-row {
+    position: relative;
+    flex-wrap: nowrap;
+    gap: 24px;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tab-row::-webkit-scrollbar { display: none; }
+  .tab-row .tab { flex: none; }
+}
+
+/* Form fields */
+.field-label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 500; color: var(--ink); }
+.field {
+  width: 100%;
+  min-height: 54px;
+  padding: 10px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 16px;
+}
+select.field {
+  appearance: none;
+  padding-right: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317110f' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 18px;
+  text-overflow: ellipsis;
+}
+.field[aria-invalid='true'] { border-color: var(--danger); }
+.field-error { margin-top: 6px; color: var(--danger); font-size: 15px; font-weight: 500; }
+.field::placeholder { color: var(--ink-muted); opacity: 1; }
+
+/* Focus is one ring everywhere */
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+.on-dark :where(a, button):not(.card *):focus-visible { outline-color: var(--on-deep); }
+
+/* Photos always fill a fixed frame, so mixed sources line up */
+.photo { display: block; width: 100%; height: 100%; object-fit: cover; }
+.frame { overflow: hidden; background: var(--surface); }
+
+/* Every directory grid: as many columns as the display has room for */
+.college-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: var(--gap); }
+
+/* College card: the photo sits flush in the card, in the same frame every time */
+.college-card { display: flex; flex-direction: column; height: 100%; overflow: hidden; }
+.college-card-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.college-card-frame .photo { transition: transform var(--slow) var(--ease); }
+.college-card:hover .college-card-frame .photo { transform: scale(1.05); }
+.college-card-body { display: flex; flex: 1; flex-direction: column; padding: clamp(20px, 1.5vw, 30px); }
+/* Phones: a small picture beside the name, so three colleges fit on a screen instead of one */
+@media (max-width: 639px) {
+  .college-grid { gap: 12px; }
+  .college-card { display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: 14px; padding: 14px; }
+  .college-card-frame { width: 96px; height: 96px; aspect-ratio: auto; border: 1px solid var(--line); border-radius: var(--radius-md); }
+  .college-card-frame .title-card { padding-inline: 6px; font-size: 13px; line-height: 1.25; letter-spacing: 0; }
+  .college-card-frame { grid-row: 1 / span 3; align-self: start; }
+  .college-card { grid-template-rows: auto auto 1fr; }
+  .college-card-body { display: contents; }
+  .college-card-body > * { grid-column: 2; }
+  .college-card-body > h3 { font-size: 18px; }
+  .college-card-facts > div:first-child { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .college-card-actions, .college-card-facts + p { grid-column: 1 / -1; }
+}
+
+/* Moving logo rows: flat white tiles, ruled apart by single lines */
+.logo-rows { margin-top: clamp(36px, 4vw, 72px); border-block: 1px solid var(--line); background: var(--surface); }
+.logo-rows > div + div { border-top: 1px solid var(--line); }
+.logo-tile {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: clamp(214px, 15vw, 290px);
+  height: clamp(168px, 12vw, 228px);
+  padding: 24px 12px 18px;
+  border-right: 1px solid var(--line);
+}
+.logo-tile:hover { background: var(--surface-sunk); }
+.logo-tile-mark { display: flex; flex: 1; min-height: 0; align-items: center; justify-content: center; max-width: 100%; }
+.logo-tile-name { max-width: 100%; overflow: hidden; font-size: 15px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .college-card-frame .photo { transition: none; }
+  .college-card:hover .college-card-frame .photo { transform: none; }
+}
+
+/* Banner at the top of every inner page */
+.banner { position: relative; overflow: hidden; background: var(--primary); color: var(--on-deep); }
+.banner-body { position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding-block: clamp(28px, 3vw, 56px) clamp(40px, 4.6vw, 88px); min-height: clamp(260px, 32svh, 400px); }
+.banner-nav { margin-bottom: auto; padding-bottom: 40px; font-size: 16px; }
+.banner-nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.banner .lead { color: var(--on-deep); }
+/* Phones: a short banner, so colleges and forms start on the first screen */
+@media (max-width: 639px) {
+  .banner-body { min-height: 0; padding-block: 18px 26px; }
+  .banner-nav { padding-bottom: 14px; }
+}
+.banner.has-photo { background: var(--ink); }
+.banner.has-photo .banner-body { min-height: clamp(380px, 54svh, 680px); }
+@media (max-width: 639px) { .banner.has-photo:not(.college-banner) .banner-body { min-height: 230px; } }
+.banner-photo { position: absolute; inset: 0; overflow: hidden; }
+.banner-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgb(23 17 15 / 0.88), rgb(23 17 15 / 0.62) 70%, rgb(23 17 15 / 0.5)),
+    linear-gradient(to right, rgb(23 17 15 / 0.55), transparent 70%);
+}

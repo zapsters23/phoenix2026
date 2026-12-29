@@ -1,0 +1,98 @@
+{
+  "christ-university": {
+    "src": "/photos/colleges/christ-university.jpg",
+    "w": 1211,
+    "h": 908,
+    "webp": [700, 1080],
+    "focus": "70% 14%",
+    "alt": "Main gate of Christ University on Hosur Road, Bengaluru",
+    "credit": "Pinakpani",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Main_gate_of_the_Christ_University,_Bangalore_01.jpg"
+  },
+  "bgs-sjb-group-of-institutions": {
+    "src": "/photos/colleges/bgs-sjb-group-of-institutions.jpg",
+    "w": 1400,
+    "h": 762,
+    "webp": [700, 1080],
+    "focus": "55% 60%",
+    "alt": "SJB Institute of Technology campus, Kengeri, Bengaluru",
+    "credit": "Sjb institute of technology",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:SJB_Institute_of_Technology_Campus,_Bengaluru,_Karnataka,_India_(2012).jpg"
+  },
+  "st-josephs-university-bengaluru": {
+    "src": "/photos/colleges/st-josephs-university-bengaluru.jpg",
+    "w": 1400,
+    "h": 933,
+    "webp": [700, 1080],
+    "focus": "45% 38%",
+    "alt": "Main entrance of St. Joseph's University, Bengaluru",
+    "credit": "Joswinpsj",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:St_Joseph%27s_University.jpg"
+  },
+  "acharya-institute-of-graduate-studies": {
+    "src": "/photos/colleges/acharya-institute-of-graduate-studies.jpg",
+    "w": 1400,
+    "h": 1050,
+    "webp": [700, 1080],
+    "focus": "50% 55%",
+    "alt": "Central library on the shared Acharya campus, Soladevanahalli, Bengaluru",
+    "credit": "Souravmohanty2005",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Far_View_of_Central_Library,_Acharya_Institute_of_Technology.jpg"
+  },
+  "alliance-university": {
+    "src": "/photos/colleges/alliance-university.jpg",
+    "w": 1400,
+    "h": 937,
+    "webp": [700, 1080],
+    "focus": "50% 22%",
+    "alt": "Domed main building of Alliance University, Anekal, Bengaluru",
+    "credit": "LawCollege (Wikimedia Commons uploader)",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:ALLIANCE1.jpg"
+  },
+  "pes-university": {
+    "src": "/photos/colleges/pes-university.jpg",
+    "w": 1400,
+    "h": 789,
+    "webp": [700, 1080],
+    "focus": "62% 45%",
+    "alt": "Campus blocks of PES University (then PESIT), Banashankari, Bengaluru",
+    "credit": "Intull",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pesit_e-block1.jpg"
+  },
+  "bms-college-of-engineering": {
+    "src": "/photos/colleges/bms-college-of-engineering.jpg",
+    "w": 1400,
+    "h": 1050,
+    "webp": [700, 1080],
+    "focus": "65% 55%",
+    "alt": "Postgraduate block and lawn at BMS College of Engineering, Bengaluru",
+    "credit": "Sujaybagi",
+    "license": "Public domain",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMSCE_Pg_Block.jpg"
+  },
+  "sambhram-institutions": {
+    "src": "/photos/colleges/sambhram-institutions.jpg",
+    "w": 1211,
+    "h": 908,
+    "webp": [700, 1080],
+    "focus": "60% 45%",
+    "alt": "Sambhram college building and gate, Bengaluru",
+    "credit": "Johnyjanardhan",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sambramcollege.jpg"
+  }
+}
